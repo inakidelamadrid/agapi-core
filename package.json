@@ -1,0 +1,44 @@
+{
+  "name": "@agapi/core",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+   "exports": {
+     ".": {
+       "import": "./dist/index.mjs",
+       "require": "./dist/index.cjs",
+       "types": "./dist/index.d.ts"
+     },
+     "./pos": {
+       "import": "./dist/pos.mjs",
+       "require": "./dist/pos.cjs",
+       "types": "./dist/pos/index.d.ts"
+     },
+     "./providers": {
+       "import": "./dist/providers.mjs",
+       "require": "./dist/providers.cjs",
+       "types": "./dist/providers/index.d.ts"
+     }
+   },
+   "files": ["dist", "README.md", "LICENSE", "CHANGELOG.md"],
+   "scripts": {
+     "dev": "vite build --watch",
+     "build": "vite build",
+     "type-check": "tsc --noEmit",
+     "test": "vitest run",
+     "prepublishOnly": "npm run type-check && npm run build && npm run test"
+   },
+  "devDependencies": {
+    "@changesets/cli": "^2.29.8",
+    "@types/node": "^25.0.3",
+    "@typescript-eslint/eslint-plugin": "^8.51.0",
+    "@typescript-eslint/parser": "^8.51.0",
+    "eslint": "^9.39.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0",
+    "vite-plugin-dts": "^4.5.4",
+    "vitest": "^3.2.4"
+  }
+}
