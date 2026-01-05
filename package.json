@@ -1,35 +1,40 @@
 {
   "name": "agapi-core",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
-   "exports": {
-     ".": {
-       "types": "./dist/index.d.ts",
-       "import": "./dist/index.mjs",
-       "require": "./dist/index.cjs"
-     },
-     "./pos": {
-       "types": "./dist/pos.d.ts",
-       "import": "./dist/pos.mjs",
-       "require": "./dist/pos.cjs"
-     },
-     "./providers": {
-       "types": "./dist/providers.d.ts",
-       "import": "./dist/providers.mjs",
-       "require": "./dist/providers.cjs"
-     }
-   },
-   "files": ["dist", "README.md", "LICENSE", "CHANGELOG.md"],
-   "scripts": {
-     "dev": "vite build --watch",
-     "build": "vite build",
-     "type-check": "tsc --noEmit",
-     "test": "vitest run",
-     "prepublishOnly": "npm run type-check && npm run build && npm run test"
-   },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./pos": {
+      "types": "./dist/pos.d.ts",
+      "import": "./dist/pos.mjs",
+      "require": "./dist/pos.cjs"
+    },
+    "./providers": {
+      "types": "./dist/providers.d.ts",
+      "import": "./dist/providers.mjs",
+      "require": "./dist/providers.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run type-check && npm run build && npm run test"
+  },
   "devDependencies": {
     "@changesets/cli": "^2.29.8",
     "@types/node": "^25.0.3",
